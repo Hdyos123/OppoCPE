@@ -45,8 +45,7 @@ struct OppoHost: Identifiable, Hashable {
     var downRate: String
 
     var isWired: Bool {
-        iface.uppercased().contains("ETH") { return true }
-        return false
+        iface.uppercased().contains("ETH")
     }
 }
 
