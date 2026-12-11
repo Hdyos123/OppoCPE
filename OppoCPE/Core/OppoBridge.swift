@@ -787,12 +787,7 @@ extension OppoBridge: WKNavigationDelegate {
         }
         return ["__err": "timeout"]
     }
-}
 
-/// OPPO 用的装箱类型（与 HuaweiBridge 的私有类型同名不冲突）
-private struct OppoAnyBox: @unchecked Sendable {
-    let value: Any?
-    init(_ v: Any?) { value = v }
 
     // MARK: 在线终端
 
@@ -923,5 +918,11 @@ private struct OppoAnyBox: @unchecked Sendable {
     func recordFailure() { failStreak += 1 }
     /// 记录一次成功
     func recordSuccess() { failStreak = 0 }
+}
 
+/// OPPO 用的装箱类型（与 HuaweiBridge 的私有类型同名不冲突）
+
+private struct OppoAnyBox: @unchecked Sendable {
+    let value: Any?
+    init(_ v: Any?) { value = v }
 }
