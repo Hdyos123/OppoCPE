@@ -11,6 +11,16 @@ final class OppoBridge: NSObject, ObservableObject {
     static let shared = OppoBridge()
 
     @Published var ready = false
+    // MARK: 会话状态（自动重连用）
+    /// 登录凭据
+    private var savedUser = ""
+    private var savedPass = ""
+    private var savedHost = ""
+    /// 正在重连（防止并发）
+    private var relogging = false
+    /// 连续失败次数
+    private(set) var failStreak = 0
+
     @Published var lastError: String?
 
     private var webView: WKWebView?
@@ -858,15 +868,6 @@ extension OppoBridge: WKNavigationDelegate {
 
 
     // MARK: 会话健康 / 自动重连
-
-    /// 登录凭据（重连用）
-    private var savedUser = ""
-    private var savedPass = ""
-    private var savedHost = ""
-    /// 正在重连（防止并发）
-    private var relogging = false
-    /// 连续失败次数
-    private(set) var failStreak = 0
 
     /// 会话是否还有效
     /// 直接读一个需要登录的接口，看是否被踢回登录页
