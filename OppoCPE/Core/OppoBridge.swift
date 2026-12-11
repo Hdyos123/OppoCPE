@@ -481,7 +481,7 @@ final class OppoBridge: NSObject, ObservableObject {
             function toBps(el){
               if (!el) return 0;
               var t = (el.textContent || '').trim();
-              var m = t.match(/([0-9]*\.?[0-9]+)\s*([KMG]?)bps/i);
+              var m = t.match(/([0-9]*[.]?[0-9]+)[ ]*([KMG]?)bps/i);
               if (!m) return 0;
               var v = parseFloat(m[1]);
               if (isNaN(v)) return 0;
