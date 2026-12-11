@@ -162,7 +162,7 @@ final class OppoStore: ObservableObject {
             return
         }
 
-        let n = OppoNormalizer.normalize(d)
+        let n = OppoParser.normalize(d)
         var v = status.raw
         for (k, val) in n { v[k] = val }
         status.raw = v
